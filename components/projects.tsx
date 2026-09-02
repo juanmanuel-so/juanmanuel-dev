@@ -11,9 +11,9 @@ type Project = {
   name: string
   description: string
   href: string
-  repo: string
   image: string
   tags: string[]
+  openSource?: boolean
 }
 
 const projects: Project[] = [
@@ -21,16 +21,24 @@ const projects: Project[] = [
     name: "Oklocher",
     description:
       "Editor de paletas de colores enfocado en Oklch para desarrolladores. Permite seleccionar y agregar colores de forma sencilla.",
-    href: "https://oklocher.juanmanel.dev",
-    repo: "https://github.com/juanmanuel-so/oklocher",
-    image: "https://oklocher.juanmanel.dev/oklocher.svg",
+    href: "https://oklocher.juanmanuel.cl",
+    image: "https://oklocher.juanmanuel.cl/oklocher.svg",
     tags: ["Next.js 16", "Node", "Vercel", "Open Source"],
+    openSource: true,
+  },
+  {
+    name: "tiktokling",
+    description:
+      "Aplicación web que lee el chat de un live de TikTok y lo narra en tiempo real.",
+    href: "https://tiktokling.juanmanuel.cl",
+    image: "/file.svg",
+    tags: ["Next.js", "TikTok Live", "Tiempo real"],
   },
 ]
 
 export function Projects() {
   return (
-    <div className="flex flex-col gap-6 sm:flex-row">
+    <div className="flex flex-col gap-6 sm:flex-row sm:flex-wrap">
       {projects.map((project) => (
         <Link
           key={project.name}
@@ -39,7 +47,7 @@ export function Projects() {
           rel="noopener noreferrer"
           className="group"
         >
-          <Card className="flex h-72 w-72 flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1">
+          <Card className="flex h-96 w-72 flex-col justify-evenly transition-transform duration-300 group-hover:-translate-y-1">
             <Image
               src={project.image}
               alt={`Logo de ${project.name}`}
@@ -48,21 +56,18 @@ export function Projects() {
               className="h-32 w-full object-contain p-6"
             />
             <CardContent className="flex flex-col items-center gap-3 text-center">
-              <div>
+              <div className="flex flex-col items-center gap-1">
                 <h3 className="text-lg font-medium">{project.name}</h3>
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-                >
-                  <HugeiconsIcon
-                    icon={Github01Icon}
-                    strokeWidth={2}
-                    className="size-4"
-                  />
-                  Open source
-                </a>
+                {project.openSource && (
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <HugeiconsIcon
+                      icon={Github01Icon}
+                      strokeWidth={2}
+                      className="size-4"
+                    />
+                    Open source
+                  </span>
+                )}
               </div>
               <p className="text-xs/relaxed">{project.description}</p>
               <div className="flex flex-wrap justify-center gap-2">

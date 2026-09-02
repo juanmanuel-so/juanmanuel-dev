@@ -4,6 +4,7 @@ import {
 } from "@/components/ui/card"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Github01Icon, Linkedin01Icon } from "@hugeicons/core-free-icons"
+import Link from "next/link"
 
 const contacts = [
   {
@@ -28,7 +29,7 @@ export function Contact() {
   return (
     <div className="flex flex-col gap-6 sm:flex-row">
       {contacts.map((contact) => (
-        <a
+        <Link
           key={contact.name}
           href={contact.href}
           target="_blank"
@@ -49,7 +50,7 @@ export function Contact() {
               <p className="text-xs/relaxed">{contact.description}</p>
             </CardContent>
           </Card>
-        </a>
+        </Link>
       ))}
     </div>
   )
