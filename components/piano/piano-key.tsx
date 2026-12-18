@@ -59,12 +59,12 @@ const PianoKey = ({ note, isBlack }: PianoKeyProps) => {
 
   return (
     <div className={cn(
-      !isBlack ? "w-fit h-fit" : "w-0 overflow-visible -translate-x-6 top-0",
+      !isBlack ? "w-fit h-fit" : "w-0 overflow-visible -translate-x-3 sm:-translate-x-6 top-0",
       isBlack && "z-10"
     )}>
       <button
         className={cn(
-          !isBlack ? "h-60 w-20 z-0" : "h-40 w-12 rounded-t-none hover:bg-black/90 top-0 active:",
+          !isBlack ? "h-40 w-10 sm:h-60 sm:w-20 z-0" : "h-28 w-6 sm:h-40 sm:w-12 rounded-t-none hover:bg-black/90 top-0",
           !isBlack ? "bg-white" : "bg-black",
           "transition-all duration-75 shadow-md active:-translate-y-1 active:scale-95 active:brightness-90 active:shadow-inner ",
 

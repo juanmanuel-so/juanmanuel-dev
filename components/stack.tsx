@@ -46,14 +46,14 @@ export function Stack() {
           <CarouselItem key={index} className="basis-1/2 pt-1">
             <div className="p-1">
               <Card className=" h-60 flex justify-center items-center">
-                <CardContent className="flex items-center justify-center p-6 w-full ">
+                <CardContent className="flex items-center justify-center p-4 sm:p-6 w-full">
                   <div className="flex flex-row items-center justify-evenly gap-4 w-full ">
                     <Image
                       src={tool.icon}
                       alt={tool.name}
                       width={120}
                       height={120}
-                      className="h-24 w-24 drop-shadow-sm"
+                      className="size-16 sm:size-24 shrink-0 drop-shadow-sm"
                     />
                     <div className="text-center">
                       <h3 className="text-lg font-medium">{tool.name}</h3>

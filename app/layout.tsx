@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Juan Manuel",
-  description: "Portafolio Juan Manuel Sandoval Olavarría. Deasarrollador Web Fullstack",
+  description: "Portafolio Juan Manuel Sandoval Olavarría. Desarrollador Web Fullstack",
 };
 
 export default async function RootLayout({
@@ -32,7 +32,7 @@ export default async function RootLayout({
   const initialTheme = await getTheme();
   return (
     <html
-      lang="en"
+      lang="es"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
       suppressHydrationWarning
     >

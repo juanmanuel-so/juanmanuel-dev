@@ -36,27 +36,27 @@ const hardSkills: Skill[] = [
 ]
 export default function Home() {
   return (
-    <main className="grid grid-cols-1 absolute flex-1 items-center justify-center h-dvh overflow-y-auto w-full snap-y snap-mandatory scroll-smooth bg-background/65 backdrop-blur-xl">
-      <section id="presentacion" className="flex h-dvh w-full flex-col items-center justify-center snap-start ">
+    <main className="grid grid-cols-1 absolute flex-1 items-center justify-center h-dvh overflow-y-auto overflow-x-hidden w-full snap-y snap-proximity lg:snap-mandatory scroll-smooth bg-background/65 backdrop-blur-xl">
+      <section id="presentacion" className="flex min-h-dvh w-full flex-col items-center justify-center snap-start px-6 pt-16 pb-8">
 
-        <div className="flex flex-col lg:flex-row space-x-12 lg:justify-center items-center w-full ">
-          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl">
+        <div className="flex flex-col lg:flex-row gap-12 lg:justify-center items-center w-full">
+          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-full max-w-2xl">
             <Image
-              className="dark:invert"
               src="/JuanManuel-gradient.svg"
               alt="Logo"
               width={300}
               height={20}
+              className="dark:invert w-56 sm:w-72 h-auto"
               priority
             />
             <h1 className="max-w-md text-3xl font-semibold leading-10 tracking-tight ">
               Desarrollador Web Fullstack
             </h1>
             <TypographyP>
-              Ingeniero Civil Informático con experiencia en desarrollo web. He trabajado en la creación de aplicaciones empresariales utilizando Node.js. Me gustan los desafios donde soy capaz de expresar mi creatividad, y resolver problemas con soluciones modernas e innovadoras.
+              Ingeniero Civil Informático con experiencia en desarrollo web. He trabajado en la creación de aplicaciones empresariales utilizando Node.js. Me gustan los desafíos donde soy capaz de expresar mi creatividad, y resolver problemas con soluciones modernas e innovadoras.
             </TypographyP>
           </div>
-          <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+          <div className="flex max-w-full flex-col gap-4 text-base font-medium sm:flex-row">
             <Piano />
           </div>
 
@@ -65,13 +65,13 @@ export default function Home() {
           Mi stack :)
         </NextSectionButton> */}
       </section>
-      <section id='stack' className="flex h-dvh w-full flex-col items-center justify-center snap-start ">
-        <div className="flex flex-col lg:flex-row space-x-12 lg:justify-center items-center h-40 ">
-          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
+      <section id="stack" className="flex min-h-dvh w-full flex-col items-center justify-center snap-start px-6 pt-16 pb-8">
+        <div className="flex flex-col lg:flex-row gap-12 lg:justify-center items-center w-full">
+          <div className="order-2 lg:order-1 flex flex-col items-center gap-6 w-full max-w-2xl py-12">
             <Stack />
           </div>
-          <div className="max-w-md">
-            <TypographyH1 className="text-left">
+          <div className="order-1 lg:order-2 w-full max-w-md">
+            <TypographyH1 className="text-center lg:text-left">
               Mi stack preferido
             </TypographyH1>
             <TypographyP className=" ">
@@ -80,17 +80,17 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="enfoque" className="flex h-dvh w-full flex-col items-center justify-center snap-start space-y-6">
-        <Tabs defaultValue="overview" className="flex flex-col lg:flex-row space-x-12 lg:justify-center items-center h-fit">
-          <TabsList variant="line">
-            <TabsTrigger value="enfoque">Enfoque</TabsTrigger>
-            <TabsTrigger value="habilidades">Habilidades blandas</TabsTrigger>
-            <TabsTrigger value="tecnicas">Habilidades técnicas</TabsTrigger>
+      <section id="enfoque" className="flex min-h-dvh w-full flex-col items-center justify-center snap-start px-6 pt-16 pb-8">
+        <Tabs defaultValue="enfoque" className="flex flex-col gap-6 items-center w-full max-w-5xl">
+          <TabsList variant="line" className="max-w-full h-auto!">
+            <TabsTrigger value="enfoque" className="whitespace-normal sm:whitespace-nowrap">Enfoque</TabsTrigger>
+            <TabsTrigger value="habilidades" className="whitespace-normal sm:whitespace-nowrap">Habilidades blandas</TabsTrigger>
+            <TabsTrigger value="tecnicas" className="whitespace-normal sm:whitespace-nowrap">Habilidades técnicas</TabsTrigger>
           </TabsList>
-          <div className="h-72">
-            <TabsContent value="enfoque" className="flex flex-row space-x-4">
-              <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
-                <TypographyH1 className="text-left">
+          <div className="min-h-72 w-full">
+            <TabsContent value="enfoque" className="flex flex-col lg:flex-row items-center lg:items-start gap-8">
+              <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-full max-w-2xl">
+                <TypographyH1 className="text-center lg:text-left">
                   Enfoque
                 </TypographyH1>
                 <TypographyP className=" ">
@@ -99,12 +99,12 @@ export default function Home() {
               </div>
               <Focus />
             </TabsContent>
-            <TabsContent value="habilidades" className="flex flex-row justify-center items-center space-x-4">
-              <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
+            <TabsContent value="habilidades" className="flex flex-col justify-center items-center">
+              <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl mx-auto">
                 <TypographyH1 className="text-center w-full">
                   Habilidades blandas
                 </TypographyH1>
-                <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
+                <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl mx-auto">
 
                   <div className="h-60 w-full">
                     <Pool skillsList={softSkills} />
@@ -113,12 +113,12 @@ export default function Home() {
               </div>
 
             </TabsContent>
-            <TabsContent value="tecnicas" className="flex flex-row justify-center items-center space-x-4">
-              <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
+            <TabsContent value="tecnicas" className="flex flex-col justify-center items-center">
+              <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl mx-auto">
                 <TypographyH1 className="text-center w-full">
                   Habilidades técnicas
                 </TypographyH1>
-                <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left w-2xl ">
+                <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl mx-auto">
                   <div className="h-60 w-full">
                     <Pool skillsList={hardSkills} />
                   </div>
@@ -129,8 +129,8 @@ export default function Home() {
         </Tabs>
 
       </section>
-      <section id="proyectos" className="flex h-dvh w-full flex-col items-center justify-center snap-start space-y-8">
-        <div className="flex flex-col items-center gap-6 text-center w-2xl max-w-full">
+      <section id="proyectos" className="flex min-h-dvh w-full flex-col items-center justify-center snap-start gap-8 px-6 pt-16 pb-8">
+        <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl">
           <TypographyH1>
             Proyectos
           </TypographyH1>
@@ -140,8 +140,8 @@ export default function Home() {
         </div>
         <Projects />
       </section>
-      <section id="contacto" className="flex h-dvh w-full flex-col items-center justify-center snap-start space-y-8">
-        <div className="flex flex-col items-center gap-6 text-center w-2xl max-w-full">
+      <section id="contacto" className="flex min-h-dvh w-full flex-col items-center justify-center snap-start gap-8 px-6 pt-16 pb-8">
+        <div className="flex flex-col items-center gap-6 text-center w-full max-w-2xl">
           <TypographyH1>
             Contacto
           </TypographyH1>
