@@ -1,23 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { TopBar } from "@/components/top-bar";
 import { ThemeProvider } from "@teispace/next-themes";
-import { getTheme, } from '@teispace/next-themes/server';
-import { LavaLampBackground } from "@/components/background";
+import { getTheme } from "@teispace/next-themes/server";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Juan Manuel",
@@ -33,16 +21,11 @@ export default async function RootLayout({
   return (
     <html
       lang="es"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased font-sans", schibsted.variable)}
       suppressHydrationWarning
     >
-
-      <body className="min-h-full flex flex-col ">
-        <div className="fixed inset-0 -z-50 ">
-          <LavaLampBackground />
-        </div>
+      <body className="min-h-full">
         <ThemeProvider attribute="class" initialTheme={initialTheme ?? undefined}>
-          <TopBar />
           {children}
         </ThemeProvider>
       </body>

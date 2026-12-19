@@ -1,57 +1,31 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
-const items = [
+const principles = [
   {
-    value: "Moderno",
-    trigger: "Moderno: Tecnologías de hoy",
-    content:
-      "Usar tecnologías que tengan buena documentación y un alcance amplio en internet, para asegurar que el proyecto sea fácil de mantener y escalar a largo plazo.",
+    name: "Moderno",
+    sub: "Tecnologías de hoy",
+    text: "Herramientas bien documentadas y con comunidad, para que el proyecto sea fácil de mantener y escalar.",
   },
   {
-    value: "Creativo",
-    trigger: "Creativo: Explorar fuera de lo común",
-    content:
-      "Buscar una ídea que haga la diferencia entre mis aplicaciones y la del resto del mercado",
+    name: "Creativo",
+    sub: "Fuera de lo común",
+    text: "Buscar la idea que diferencia a la aplicación del resto del mercado.",
   },
   {
-    value: "Eficiente",
-    trigger: "Eficiente: Útil y no desechable",
-    content:
-      "Demostrarle al usuario que el producto que tiene en sus manos le permitirá optimizar sus recursos, tales como tiempo, dinero y personal",
+    name: "Eficiente",
+    sub: "Útil, no desechable",
+    text: "Que el usuario note que ahorra tiempo, dinero y esfuerzo desde el primer día.",
   },
 ]
 
 export function Focus() {
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Enfoques</CardTitle>
-        <CardDescription>
-          Enfoques para mis desarrollos
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Accordion defaultValue={["plans"]}>
-          {items.map((item) => (
-            <AccordionItem key={item.value} value={item.value}>
-              <AccordionTrigger>{item.trigger}</AccordionTrigger>
-              <AccordionContent>{item.content}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </CardContent>
-    </Card>
+    <div className="mt-14 grid gap-[clamp(1.5rem,4vw,3.5rem)] md:grid-cols-3">
+      {principles.map((p) => (
+        <div key={p.name}>
+          <h3 className="mb-2 text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-none tracking-[-0.03em]">{p.name}</h3>
+          <p className="mb-3 font-semibold">{p.sub}</p>
+          <p className="text-pizarra">{p.text}</p>
+        </div>
+      ))}
+    </div>
   )
 }
