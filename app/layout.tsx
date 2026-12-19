@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@teispace/next-themes";
 import { getTheme } from "@teispace/next-themes/server";
+import { LavaLampBackground } from "@/components/background";
 
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -25,8 +26,11 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full">
+        <div className="fixed inset-0 -z-50">
+          <LavaLampBackground />
+        </div>
         <ThemeProvider attribute="class" initialTheme={initialTheme ?? undefined}>
-          {children}
+          <div className="min-h-svh bg-background/65 backdrop-blur-xl">{children}</div>
         </ThemeProvider>
       </body>
     </html>
