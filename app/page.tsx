@@ -6,7 +6,6 @@ import { Projects } from "@/components/projects"
 import { Heading, Lead, Section, twoCols, wrap } from "@/components/section"
 import { Skills } from "@/components/skills"
 import { Stack } from "@/components/stack"
-import { TopBar } from "@/components/top-bar"
 
 const facts = [
   { label: "Formación", value: "Ingeniero Civil Informático" },
@@ -17,8 +16,7 @@ const facts = [
 export default function Home() {
   return (
     <>
-      <header className={`${wrap} grid min-h-svh grid-rows-[auto_1fr_auto]`}>
-        <TopBar />
+      <section className={`${wrap} grid min-h-[calc(100svh-3.75rem)] grid-rows-[1fr_auto]`}>
         <div className="grid gap-5 self-center pt-8 pb-12">
           <Image
             src="/JuanManuel-gradient.svg"
@@ -39,7 +37,7 @@ export default function Home() {
         <div className="pb-6">
           <Piano />
         </div>
-      </header>
+      </section>
 
       <main>
         <Section id="sobre-mi">

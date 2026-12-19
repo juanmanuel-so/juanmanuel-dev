@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@teispace/next-themes";
 import { getTheme } from "@teispace/next-themes/server";
 import { LavaLampBackground } from "@/components/background";
+import { TopBar } from "@/components/top-bar";
 
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -30,6 +31,7 @@ export default async function RootLayout({
           <LavaLampBackground />
         </div>
         <ThemeProvider attribute="class" initialTheme={initialTheme ?? undefined}>
+          <TopBar />
           <div className="min-h-svh bg-background/65 backdrop-blur-xl">{children}</div>
         </ThemeProvider>
       </body>
