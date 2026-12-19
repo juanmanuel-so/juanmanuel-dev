@@ -87,7 +87,7 @@ export default function Home() {
 
         <Section id="proyectos">
           <Heading>Proyectos</Heading>
-          <Lead>Código abierto y disponible para explorar.</Lead>
+          <Lead>Proyectos en los que he trabajado, para instituciones y por mi cuenta.</Lead>
           <Projects />
         </Section>
 
